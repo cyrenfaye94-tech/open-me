@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffe6f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        text-align: center;
+        animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #yesBtn { background: #ff66b3; color: white; }
+    #noBtn { background: #ccc; }
+
+    .heart {
+        position: absolute;
+        color: #ff66b3;
+        font-size: 20px;
+        animation: floatUp 4s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+
+    #yesScreen {
+        display: none;
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffb3d9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        color: white;
+        flex-direction: column;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="mainBox">
+    <h2 id="questionText">Do you wanna be my gf? 🥺💗</h2>
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<div id="yesScreen">
+    ❤️ YAY!! ❤️<br>
+    You're my girlfriend now! 😘
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const yesScreen = document.getElementById("yesScreen");
+const mainBox = document.getElementById("mainBox");
+const questionText = document.getElementById("questionText");
+
+// Get name from URL ( ?name=Someone )
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+// If name exists, personalize the question
+if (name) {
+    questionText.innerHTML = `${name}, do you wanna be my gf? 🥺💗`;
+}
+
+// NO button escapes
+noBtn.onmouseover = moveNoButton;
+noBtn.ontouchstart = moveNoButton;
+
+function moveNoButton() {
+    const x = Math.random() * window.innerWidth * 0.7;
+    const y = Math.random() * window.innerHeight * 0.7;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// YES button → cute screen
+yesBtn.onclick = () => {
+    mainBox.style.display = "none";
+    yesScreen.style.display = "flex";
+    spawnHearts();
+};
+
+// Floating hearts
+function spawnHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
